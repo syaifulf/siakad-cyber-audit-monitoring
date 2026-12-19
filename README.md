@@ -232,5 +232,5 @@ Sertakan langkah reproduksi dan hasil pengujian saat mengusulkan perubahan. Guna
 
 Batas negara berasal dari [Natural Earth](https://www.naturalearthdata.com/) dan disimpan di [world.json](app/public/world.json). Peta tidak mengirim IP ke layanan geolokasi.
 
-Belum ada lisensi perangkat lunak yang ditetapkan dalam repositori ini. Pemilik proyek perlu menentukan ketentuan penggunaan dan distribusi ulang.
+Project untuk memenuhi tugas mata kuliah Audit dan Tata Kelola TI
 
