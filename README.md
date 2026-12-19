@@ -1,19 +1,5 @@
 # SIAKAD SecOps 2.0
 
-## Simulasi browser di Vercel
-
-Impor repositori dengan **Root Directory** `./`, preset **Other** dan branch `main`. Biarkan pengaturan instalasi, build dan output mengikuti `vercel.json`. Dashboard React di `app/` menggunakan data sintetis per tab. Muat ulang untuk memulai sesi baru. Ekspor laporan sebelum menutup tab. Identitas demo hanya untuk latihan.
-
-Untuk mencoba versi web secara lokal, jalankan dari folder `app/` dengan Node.js 22.12+.
-
-```sh
-npm ci
-npm run build:browser
-npx vite preview --outDir dist-browser
-```
-
-Model browser memakai tabel interval keputusan dari Isolation Forest di `insights.py`. Jalankan `python export_model.py` setelah melatih ulang model. Waktu inferensi di browser mengukur pencarian interval. Berkas `index.html` di akar hanya demo ringan terpisah.
-
 ## Versi lengkap untuk penggunaan lokal
 
 **Dashboard simulasi keamanan sistem informasi akademik untuk pembelajaran, demonstrasi, dan latihan audit TI.** Amati trafik server, bandingkan hasil aturan dengan Isolation Forest, lalu telusuri satu deteksi hingga menjadi tiket insiden dan laporan audit.
