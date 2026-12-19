@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+openpyxl
+reportlab
+httpx
+PyJWT[crypto]
+
+scikit-learn==1.7.2

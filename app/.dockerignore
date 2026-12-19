@@ -1,0 +1,8 @@
+node_modules
+.venv
+*.db
+.env
+__pycache__
+dist
+
+dist-browser/

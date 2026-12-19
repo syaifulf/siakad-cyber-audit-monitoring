@@ -2,13 +2,19 @@
 
 ## Simulasi browser di Vercel
 
-Versi web menggunakan `index.html` di akar repositori. Buka langsung di browser atau impor repositori ini ke Vercel dengan **Root Directory** `./`, preset **Other** dan branch `main`. Biarkan pengaturan build mengikuti `vercel.json`. Hanya `dist/index.html` yang dipublikasikan. Tidak perlu API, database, atau variabel lingkungan.
+Impor repositori dengan **Root Directory** `./`, preset **Other** dan branch `main`. Biarkan pengaturan instalasi, build dan output mengikuti `vercel.json`. Dashboard React di `app/` menggunakan data sintetis per tab. Muat ulang untuk memulai sesi baru. Ekspor laporan sebelum menutup tab. Identitas demo hanya untuk latihan.
 
-Pilih **Brute force**, tunggu beberapa detik, lalu klik **Jeda**. Filter log berdasarkan jenis deteksi, klik **Periksa**, tandai sebagai ditinjau, dan unduh CSV. Semua sampel dibuat di browser. Riwayat mencakup maksimal lima menit dan dimulai ulang saat halaman dimuat ulang.
+Untuk mencoba versi web secara lokal, jalankan dari folder `app/` dengan Node.js 22.12+.
+
+```sh
+npm ci
+npm run build:browser
+npx vite preview --outDir dist-browser
+```
+
+Model browser memakai tabel interval keputusan dari Isolation Forest di `insights.py`. Jalankan `python export_model.py` setelah melatih ulang model. Waktu inferensi di browser mengukur pencarian interval. Berkas `index.html` di akar hanya demo ringan terpisah.
 
 ## Versi lengkap untuk penggunaan lokal
-
-Bagian berikut mendokumentasikan versi lokal yang memerlukan folder `app/` terpisah. Fitur Isolation Forest, tiket insiden dan audit COBIT hanya tersedia di versi lengkap.
 
 **Dashboard simulasi keamanan sistem informasi akademik untuk pembelajaran, demonstrasi, dan latihan audit TI.** Amati trafik server, bandingkan hasil aturan dengan Isolation Forest, lalu telusuri satu deteksi hingga menjadi tiket insiden dan laporan audit.
 

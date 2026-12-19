@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@source "./main.tsx";
+.shell{--bg:#f3f6fb;--card:white;--ink:#162b46;--muted:#5a6d85;--border:#e0e7ef;--accent:#087d74;font:14px 'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+.dark{--bg:#0b1423;--ink:#edf4fc;--card:#16253a;--border:#293c55;--muted:#abbdd1;--accent:#53d9c9;color-scheme:dark}
+aside{position:fixed;inset:0 auto 0 0;width:232px;display:flex;flex-direction:column;background:#10243e;color:#cad6e6;padding:24px 16px;overflow:auto;z-index:3}
+strong,button,header,.row{display:flex;align-items:center;gap:10px}
+strong{font-size:20px;color:white;letter-spacing:-.7px;margin:0 6px 16px;gap:5px}
+strong span,strong svg{color:#55dfca}
+aside small{display:block;letter-spacing:1.6px;color:#91a9c3;font:600 10px 'Segoe UI';margin:24px 12px 10px}
+button{cursor:pointer;color:var(--accent);font-weight:600}
+button:hover{opacity:.78}
+button svg{width:18px}
+aside button{color:inherit;padding:11px 13px;border-radius:8px;margin:1px 0;font-weight:500}
+aside b{margin-left:auto}
+.active,.primary{background:#087e76;color:white}
+.primary{padding:10px 16px;border-radius:8px}
+main{margin-left:232px}
+header{height:68px;background:var(--card);border-bottom:1px solid var(--border);padding:0 3%;gap:18px}
+header span,td span{background:#fff2d7;color:#935508;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700}
+.avatar{background:#d6f6ef;color:#05786b;padding:9px 13px;border-radius:50%}
+section{width:94%;margin:auto;max-width:1490px;padding:24px 0}
+.row{justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3{font-weight:650;letter-spacing:-.5px}
+h1{font-size:27px;margin-bottom:6px}
+h2{font-size:17px}
+h3{font-size:29px;margin:6px 0 13px}
+h3 small{font-size:16px;color:var(--muted)}
+p,label{color:var(--muted);font-size:13px}
+select,input{padding:9px 12px;border:1px solid var(--border);background:var(--card);border-radius:8px;color:var(--ink);font-size:13px;max-width:100%}
+aside select{width:100%}
+article{padding:20px;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 2px 5px #14233804;min-width:0}
+.track,.track div{height:5px;border-radius:6px;background:var(--border)}
+.ring,.ring div{border-radius:50%;display:grid;place-content:center;text-align:center}
+.ring{width:154px;height:154px;margin:14px auto}
+.ring div{width:120px;height:120px;background:var(--card)}
+.ring h3{margin:0}
+i{width:9px;height:9px;border-radius:50%}
+table{width:100%;text-align:left;white-space:nowrap;font-size:13px}
+td,th,.line{padding:13px 10px;border-bottom:1px solid var(--border)}
+th{background:var(--bg);color:var(--muted)}
+.Baru{background:#ffe8ec;color:#b22a48}.Selesai{background:#cef7ee;color:#066b59}
+.overlay{position:fixed;inset:0;background:#07182caa;display:grid;place-items:center;z-index:5}
+.overlay article{width:min(92vw,440px);line-height:1.6}
+@media(max-width:1023px){aside{display:none}.open{display:flex;box-shadow:0 0 0 100vw #07182c88}main{margin:0}header{gap:8px}article{padding:13px}h3{font-size:23px}}
+
+.liveinfo{background:var(--bg);border-radius:9px;padding:12px;margin:12px 0;font-size:13px;line-height:1.9}.risk{display:inline-block;font-size:12px;letter-spacing:0;margin:0;padding:2px 9px;border-radius:6px;color:#874b0a;background:#fff0ca}.risk.Tinggi{background:#ffe0cf;color:#9c3707}.risk.Kritis{background:#ae193a;color:white}
+.world-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:22px}.world-map{aspect-ratio:2.1;background:var(--bg);border-radius:12px;width:100%}.countries{max-height:420px;overflow:auto}.countries button{display:block;text-align:left;width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;margin-top:8px}.countries button[aria-pressed=true]{background:var(--bg);border-color:var(--accent)}.countries p{font-weight:400;margin-top:5px}@media(max-width:1050px){.world-layout{grid-template-columns:1fr}}
+.reset-demo{border:1px solid #e79b9b;color:#ad243e;background:#fff3f5;border-radius:8px;padding:9px 13px;font-size:13px}.dark .reset-demo{color:#ffb2c1;background:#411e31}
