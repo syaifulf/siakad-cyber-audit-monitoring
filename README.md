@@ -1,10 +1,18 @@
 # SIAKAD SecOps 2.0
 
+## Simulasi browser di Vercel
+
+Versi web menggunakan `index.html` di akar repositori. Buka langsung di browser atau impor repositori ini ke Vercel dengan **Root Directory** `./`, preset **Other** dan branch `main`. Biarkan pengaturan build mengikuti `vercel.json`. Hanya `dist/index.html` yang dipublikasikan. Tidak perlu API, database, atau variabel lingkungan.
+
+Pilih **Brute force**, tunggu beberapa detik, lalu klik **Jeda**. Filter log berdasarkan jenis deteksi, klik **Periksa**, tandai sebagai ditinjau, dan unduh CSV. Semua sampel dibuat di browser. Riwayat mencakup maksimal lima menit dan dimulai ulang saat halaman dimuat ulang.
+
+## Versi lengkap untuk penggunaan lokal
+
+Bagian berikut mendokumentasikan versi lokal yang memerlukan folder `app/` terpisah. Fitur Isolation Forest, tiket insiden dan audit COBIT hanya tersedia di versi lengkap.
+
 **Dashboard simulasi keamanan sistem informasi akademik untuk pembelajaran, demonstrasi, dan latihan audit TI.** Amati trafik server, bandingkan hasil aturan dengan Isolation Forest, lalu telusuri satu deteksi hingga menjadi tiket insiden dan laporan audit.
 
-[Instalasi](#instalasi) · [Demo pertama](#demo-pertama) · [Fitur](#fitur) · [Cara membaca data](#cara-membaca-data) · [Pengujian](#pengujian) · [Panduan teknis](app/README.md)
-
-![Ringkasan SecOps dengan skor keamanan, metrik anomali, kontrol simulasi, dan kartu ancaman](app/secops-preview.png)
+[Instalasi](#instalasi) · [Demo pertama](#demo-pertama) · [Fitur](#fitur) · [Cara membaca data](#cara-membaca-data) · [Pengujian](#pengujian)
 
 > [!IMPORTANT]
 > Jalankan demo di komputer lokal. Identitas demo bisa diganti tanpa kata sandi. Semua trafik, IP, lokasi, pemblokiran, dan eskalasi merupakan simulasi. Aplikasi tidak mengirim trafik serangan ke server lain. Jangan memasukkan data mahasiswa asli atau membuka port demo ke internet.

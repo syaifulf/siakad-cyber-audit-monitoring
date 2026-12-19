@@ -1,0 +1,69 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SIAKAD · SecOps</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#142741;font:14px "Segoe UI",sans-serif}header{background:#10243e;color:white}main,nav{width:min(94%,1360px);margin:auto}nav,.row,.tools,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{min-height:68px;padding:10px 0}nav strong{font-size:20px;letter-spacing:-.6px}nav span{color:#65e1cd}nav a{color:#dce6f4;text-decoration:none;margin-left:20px}nav b{margin-left:auto;color:#ffda92;background:#473d32;padding:6px 11px;border-radius:6px;font-size:12px}.row{justify-content:space-between}main{padding:26px 0}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:-.8px}h2{font-size:17px}p,small,.legend,footer{color:#576b81;font-size:13px}p{margin-top:6px}button,select{background:white;border:1px solid #d4deea;border-radius:8px;font:600 13px "Segoe UI",sans-serif;padding:10px 13px;color:inherit;cursor:pointer}button:hover,select:hover{border-color:#00877e}#pause{background:#087a72;color:white;border-color:#087a72}.grid{display:grid;gap:16px;margin:20px 0;grid-template-columns:repeat(4,1fr)}article,dialog{background:white;border:1px solid #dfe6ee;border-radius:14px;padding:20px;box-shadow:0 3px 6px #20395604;min-width:0}.value{font-size:30px;font-weight:650;letter-spacing:-1px;margin:8px 0 4px}.metric{position:relative}.metric svg{position:absolute;right:16px;top:47px;width:32%}.charts{grid-template-columns:2fr 1fr}.legend{margin:16px 0}i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}#plot{width:100%;height:218px;display:block}.ring{width:146px;height:146px;margin:16px auto;border-radius:50%;display:grid;place-items:center}.center{width:112px;height:112px;border-radius:50%;background:white;text-align:center;display:grid;align-content:center}.center b{font-size:28px}.item{margin-top:10px}.scroll{overflow:auto;max-height:400px;margin-top:15px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}td,th{padding:12px;border-bottom:1px solid #edf1f6}th{background:#f6f8fc;color:#586981;font-size:12px;position:sticky;top:0}td button{padding:4px 9px;color:#006e69}em{font:600 12px "Segoe UI";padding:4px 9px;border-radius:6px}footer{margin:16px 0}dialog{width:min(94%,460px);line-height:1.6}dialog::backdrop{background:#0e223e88}dialog p{margin:14px 0;font-size:15px}#tip{position:fixed;background:#112942;color:white;padding:9px;border-radius:6px;pointer-events:none} @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}nav a{display:none}}@media(max-width:560px){article{padding:13px}.grid,.tools{gap:8px}.metric svg{display:none}.value{font-size:24px}button,select{padding:9px}.metric small{font-size:12px}}
+.grid>*{min-width:0}dialog{width:min(460px,94%)}@media(max-width:600px){header nav{height:auto;padding:12px 0;flex-wrap:wrap;gap:10px}nav b{margin-left:0}.metric{padding:12px}.value{font-size:21px}.tools select{max-width:100%}#plot{display:block}}
+</style>
+<header><nav><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="#63e4cc" stroke-width="2.6"><path d="M16 2L29 7V16Q29 27 16 34Q3 27 3 16V7Z"/><path d="M7 18H12L15 11L18 23L21 17H25"/></svg><strong>SIAKAD <span>SecOps</span></strong><a href="#overview">Ringkasan</a><a href="#events">Log deteksi</a><b>DATA SIMULASI</b></nav></header>
+<main id="overview"><div class=row><div><h1>Pemantauan keamanan</h1><p id="stamp" aria-live="off"></p></div><div class=tools><select id="mode" aria-label="Skenario berikutnya"><option>Skenario campuran</option><option>Trafik normal</option><option>Lonjakan trafik</option><option>Brute force</option><option>Data scraping</option></select><button id="pause">Ⅱ　Jeda</button><button id="reset">↺　Reset</button></div></div>
+<section class=grid id="metrics"></section>
+<section class="grid charts"><article><div class=row><h2>Trafik server</h2><select id="range" aria-label="Rentang seluruh dashboard"><option value="60">60 detik terakhir</option><option value="300">5 menit terakhir</option></select></div><div class=legend><span><i style="background:#008b83"></i>Permintaan/detik</span><span><i style="background:#db4c58"></i>Deteksi</span></div><svg id="plot" role="img" aria-label="Trafik per detik dan titik deteksi"></svg><div hidden id="tip"></div></article>
+<article><h2>Distribusi deteksi</h2><div id="dist"></div></article></section>
+<article id="events"><div class=row><h2>Log deteksi <small id="count"></small></h2><div class=tools><select id="filter" aria-label="Filter log"><option>Semua jenis</option><option>Lonjakan trafik</option><option>Brute force</option><option>Data scraping</option></select><button id="csv">↓　Unduh CSV</button></div></div><div class=scroll><table><thead><tr><th>Waktu WIB</th><th>Indikasi</th><th>IP contoh</th><th>Bukti per detik</th><th>Prioritas</th><th>Tinjauan</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+<footer>Simulasi lokal • 1 sampel per detik simulasi • Perubahan skenario berlaku untuk sampel berikutnya. Reset menghapus riwayat sesi.</footer></main>
+<dialog id="detail"><h2 id="title"></h2><p id="info"></p><strong>Langkah verifikasi</strong><p id="advice"></p><div class=row><button id="closeBtn">Tutup</button><button id="review">Tandai ditinjau</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('id-ID'),time=t=>new Date(t+25200000).toISOString().slice(11,19)
+const names=['Normal','Lonjakan trafik','Brute force','Data scraping'],colors=['#008b83','#db4c58','#615ad6','#de8b17'],tips=['','Bandingkan latensi, galat 5xx dan trafik WAF dengan jadwal KRS. Lonjakan saja belum membuktikan DDoS.','Periksa jumlah akun terdampak dan login sukses setelah kegagalan. Konfirmasi dengan pemilik akun melalui kanal resmi.','Periksa endpoint, hak akses dan jadwal ekspor resmi. Cocokkan dengan audit unduhan sebelum membatasi akses.']
+let data=[],clock=Date.now(),running=true,shown=[],logs=[],selected
+function sample(k){
+ const rand=n=>Math.floor(Math.random()*n)
+ const r=k===1?205+rand(90):Math.round(63+22*Math.sin(clock/5300)+rand(35)),f=k===2?6+rand(9):rand(10)===0?1:0,v=k===3?85+rand(130):1+rand(6)
+ const type=r>=200?1:f>=6?2:v>=80?3:0
+ data.push({t:clock,r,f,v,type,ip:'192.0.2.'+(1+rand(240)),proof:['',r+' permintaan',f+' login gagal',v+' MB keluar'][type],done:false})
+ if(data.length>300)data.shift()
+}
+for(let j=299;j>=0;j--){clock+=1000;sample(({3:2,8:1,9:1,18:3,24:2,30:1,31:1,44:2,52:3,55:1})[j%60]||0)}
+clock-=300000;data.forEach(x=>x.t-=300000)
+function draw(){
+ shown=data.slice(-Number($('range').value))
+ const alerts=shown.filter(x=>x.type),n=alerts.length
+ $('stamp').textContent=(running?'● Berjalan':'Ⅱ Dijeda')+'  ·  siakad-web-01  ·  '+time(clock)+' WIB'
+ $('pause').textContent=running?'Ⅱ　Jeda':'▶　Lanjut'
+ const sum=k=>shown.reduce((a,x)=>a+x[k],0)
+ $('metrics').innerHTML=[['Total permintaan',sum('r'),shown.length+' detik terpantau','r'],['Deteksi',n,alerts.filter(x=>!x.done).length+' belum ditinjau','type'],['Login gagal',sum('f'),'Percobaan autentikasi','f'],['Data keluar',sum('v'),'Megabita (MB)','v']].map(([label,num,desc,key],i)=>{
+ let a=shown.slice(-40).map(x=>i===1?+!!x.type:x[key]),max=Math.max(1,...a)
+ return '<article class=metric><small>'+label+'</small><div class=value>'+fmt(num)+'</div><small>'+desc+'</small><svg viewBox="0 0 100 36" aria-hidden="true"><polyline fill="none" stroke="'+colors[i]+'" stroke-width="2" points="'+a.map((v,j)=>j*100/a.length+','+(34-30*v/max)).join(' ')+'"/></svg></article>'}).join('')
+ let angle=0,segments=[],items=''
+ names.slice(1).forEach((name,j)=>{let i=j+1,c=alerts.filter(x=>x.type===i).length,start=angle;angle+=360*c/(n||1);segments.push(colors[i]+' '+start+'deg '+angle+'deg');items+='<div class="row item"><span><i style="background:'+colors[i]+'"></i>'+name+'</span><b>'+c+'　<small>'+Math.round(c*100/(n||1))+'%</small></b></div>'})
+ $('dist').innerHTML='<div class=ring style="background:'+(n?'conic-gradient('+segments.join(',')+')':'#edf2f7')+'"><div class=center><b>'+n+'</b><small>deteksi</small></div></div>'+items
+ graph();table()
+}
+function graph(){
+ let w=$('plot').clientWidth-50,m=Math.max(1,shown.length-1),X=j=>34+w*j/m,Y=v=>180-v*.55
+ let pts=shown.map((x,j)=>X(j)+','+Y(x.r)).join(' ')
+ let s='<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#12b6a0" stop-opacity=".35"/><stop offset="1" stop-color="#12b6a0" stop-opacity=".03"/></linearGradient></defs>'
+ for(let v=0;v<=300;v+=75)s+='<path stroke="#dfe7ee" stroke-dasharray="4 4" d="M34 '+Y(v)+'h'+w+'"/><text x="0" y="'+(Y(v)+4)+'">'+v+'</text>'
+ if(shown.length){
+ s+='<polygon fill="url(#fade)" points="34,180 '+pts+' '+X(shown.length-1)+',180"/><polyline fill="none" stroke="#008b83" stroke-width="2" points="'+pts+'"/>'
+ shown.forEach((x,j)=>{if(x.type||shown.length===1)s+='<circle cx="'+X(j)+'" cy="'+Y(x.r)+'" r="4" stroke="white" fill="'+colors[+!!x.type]+'"/>'})
+ let ticks=Math.min(m,Math.max(2,Math.floor(w/95)))
+ for(let i=0;i<=ticks;i++){let j=Math.round(i*m/ticks);if(shown[j])s+='<text text-anchor="middle" x="'+Math.min(w+21,X(j))+'" y="205">'+time(shown[j].t)+'</text>'}
+ }
+ $('plot').innerHTML='<g fill="#576b81" font-size="11">'+s+'</g>'
+}
+$('plot').onpointermove=e=>{let x=shown[Math.round((e.clientX-e.currentTarget.getBoundingClientRect().left-34)/(e.currentTarget.clientWidth-50)*(shown.length-1))],t=$('tip');t.hidden=!x;if(x){t.style.left=Math.max(0,Math.min(innerWidth-300,e.clientX))+'px';t.style.top=e.clientY-50+'px';t.textContent=time(x.t)+' · '+x.r+' req/s · '+names[x.type]}}
+$('plot').onpointerleave=()=>$('tip').hidden=true
+function table(){
+ logs=shown.filter(x=>x.type&&(!$('filter').selectedIndex||x.type===$('filter').selectedIndex)).reverse()
+ $('count').textContent='('+logs.length+')';$('csv').disabled=!logs.length
+ $('rows').innerHTML=logs.map((x,j)=>'<tr><td>'+time(x.t)+'</td><td><b>'+names[x.type]+'</b></td><td>'+x.ip+'</td><td>'+x.proof+'</td><td>'+(x.type===3?'<em style="color:#88500b;background:#fff2d8">Sedang':'<em style="color:#b92b43;background:#ffe9ee">Tinggi')+'</em></td><td><button data-j="'+j+'">'+(x.done?'Ditinjau':'Periksa')+' ›</button></td></tr>').join('')||'<tr><td colspan="6">Belum ada deteksi untuk pilihan ini.</td></tr>'
+}
+$('rows').onclick=e=>{if(!e.target.matches('button'))return;selected=logs[e.target.dataset.j];let x=selected;$('title').textContent=names[x.type];$('info').textContent=time(x.t)+' WIB · '+x.ip+' · '+x.proof+'/detik';$('advice').textContent=tips[x.type];$('review').hidden=x.done;$('detail').showModal()}
+$('review').onclick=()=>{selected.done=true;$('detail').close();draw()}
+$('closeBtn').onclick=()=>$('detail').close()
+$('pause').onclick=()=>{running=!running;draw()}
+$('reset').onclick=()=>{if(confirm('Hapus semua sampel dan status tinjauan simulasi?')){data=[];clock=Date.now();draw()}}
+$('filter').onchange=table;$('range').onchange=draw;window.onresize=graph
+$('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['UTC,Jenis,IP,Bukti_per_detik,Ditinjau',...logs.map(x=>[new Date(x.t).toISOString(),names[x.type],x.ip,x.proof,x.done].join(','))].join('\r\n')],{type:'text/csv'}));a.download='simulasi-siakad.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+draw();setInterval(()=>{if(running&&!$('detail').open){clock+=1000;let k=$('mode').selectedIndex;sample(k?k-1:Math.random()<.16?1+Math.floor(Math.random()*3):0);draw()}},1000)
+</script></html>
